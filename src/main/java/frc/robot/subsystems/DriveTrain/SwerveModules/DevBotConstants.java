@@ -49,7 +49,7 @@ public enum DevBotConstants {
         WHEEL_RADIUS_METERS,
         MAX_WHEEL_LINEAR_VELOCITY,
         0.9,
-        DCMotor.getFalcon500(2),
+        DCMotor.getKrakenX60(1), // one Kraken X60 drives each wheel; keep in sync with pathplanner/settings.json
         DRIVE_GEAR_RATIO,
         DRIVE_MOTOR_CURRENT_LIMIT,
         1);

@@ -51,6 +51,9 @@ public class RobotContainer {
     public static LoggedDashboardChooser<String> sideChooser;
     public static HashMap<String, Command> mirroredAutoMap = new HashMap<>();
 
+    /** Name of the default auto: the PathPlanner auto in deploy/pathplanner/autos that does nothing. */
+    public static final String DEFAULT_AUTO = "Do Nothing";
+
     public RobotContainer() {
         driveController = new CommandPS5Controller(0);
 
@@ -104,7 +107,13 @@ public class RobotContainer {
 
         listOfAutos.forEach(auto -> autoChooser.addOption(auto.getName(), auto));
 
-        autoChooser.addDefaultOption("Do Nothing", new InstantCommand());
+        // The default is PathPlanner's "Do Nothing" auto; an empty command stands in if its file is missing.
+        Command defaultAuto = listOfAutos.stream()
+            .filter(auto -> auto.getName().equals(DEFAULT_AUTO))
+            .<Command>map(auto -> auto)
+            .findFirst()
+            .orElseGet(() -> Commands.none().withName(DEFAULT_AUTO));
+        autoChooser.addDefaultOption(DEFAULT_AUTO, defaultAuto);
         SmartDashboard.putData("chooser", autoChooser.getSendableChooser());
 
         new Trigger(RobotState::isEnabled).and(RobotState::isTeleop).onTrue(new InstantCommand(() -> Robot.clearObjectPoseField("AutoPath")).ignoringDisable(true));
@@ -145,7 +154,7 @@ public class RobotContainer {
     }
 
     private static final BooleanSupplier checkForPathChoiceUpdate = new BooleanSupplier() {
-        private String lastAutoName = "InstantCommand";
+        private String lastAutoName = null;
 
         @Override
         public boolean getAsBoolean() {
@@ -162,9 +171,11 @@ public class RobotContainer {
         }
     };
 
+    /** The selected auto, mirrored when the left side is chosen (options without a mirrored version run as-is). */
     public static Command getAuto(){
-        return sideChooser.get().equals("right") ?
-            autoChooser.get() : mirroredAutoMap.get(autoChooser.get().getName());
+        Command selected = autoChooser.get();
+        if (selected == null || "right".equals(sideChooser.get())) return selected;
+        return mirroredAutoMap.getOrDefault(selected.getName(), selected);
     }
     //#endregion
 

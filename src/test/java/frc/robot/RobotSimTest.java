@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.pathplanner.lib.commands.PathPlannerAuto;
+
 import edu.wpi.first.hal.AllianceStationID;
 import edu.wpi.first.hal.HAL;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -100,6 +102,31 @@ class RobotSimTest {
         assertNotNull(RobotContainer.driveBase);
         assertNotNull(RobotContainer.vision);
         step(50);
+    }
+
+    @Test
+    void defaultAutoIsPathPlannerDoNothingAndStaysStill() {
+        // The logger normally refreshes the choosers each loop; it isn't running in tests.
+        RobotContainer.autoChooser.periodic();
+        RobotContainer.sideChooser.periodic();
+
+        Command auto = RobotContainer.getAuto();
+        assertNotNull(auto, "no auto selected");
+        assertEquals(RobotContainer.DEFAULT_AUTO, auto.getName());
+        assertTrue(auto instanceof PathPlannerAuto, "default auto should come from deploy/pathplanner, got " + auto);
+
+        Pose2d before = RobotContainer.driveBase.getPose();
+        DriverStationSim.setAutonomous(true);
+        setEnabled(true);
+        CommandScheduler.getInstance().schedule(auto);
+        step(50);
+        setEnabled(false);
+        DriverStationSim.setAutonomous(false);
+        DriverStationSim.notifyNewData();
+
+        Pose2d after = RobotContainer.driveBase.getPose();
+        assertEquals(0.0, after.getTranslation().getDistance(before.getTranslation()), 0.01, "robot moved: " + after);
+        assertEquals(before.getRotation().getDegrees(), after.getRotation().getDegrees(), 1.0, "robot turned: " + after);
     }
 
     @Test
