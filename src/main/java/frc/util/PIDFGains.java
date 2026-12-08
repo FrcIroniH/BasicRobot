@@ -147,16 +147,22 @@ public class PIDFGains {
       return controller;
     }
 
+    // Used by MarinersController.runController to detect gains changed from the dashboard during
+    // live PID tuning, so every gain must take part in the comparison.
     @Override
     public boolean equals(Object gains){
-      assert gains instanceof PIDFGains;
+      if (this == gains) return true;
+      if (!(gains instanceof PIDFGains pidGains)) return false;
 
-      PIDFGains pidGains = (PIDFGains)gains;
-
-      return pidGains._kF == this._kF &&
+      return pidGains._kP == this._kP &&
         pidGains._kI == this._kI &&
-        pidGains._kD == pidGains._kD &&
+        pidGains._kD == this._kD &&
         pidGains._kF == this._kF &&
         pidGains._tolerance == this._tolerance;
+    }
+
+    @Override
+    public int hashCode() {
+      return java.util.Objects.hash(_kP, _kI, _kD, _kF, _tolerance);
     }
   }
