@@ -57,8 +57,7 @@ public class Robot extends LoggedRobot {
         SignalLogger.enableAutoLogging(false);
         DataLogManager.stop();
 
-        isRedAlliance = DriverStation.getAlliance().isPresent() && DriverStation.getAlliance().get() == DriverStation.Alliance.Red;
-        // isRedAlliance = true;
+        updateAlliance();
 
         Logger.start();
 
@@ -70,6 +69,15 @@ public class Robot extends LoggedRobot {
         SmartDashboard.putData("Command Scheduler", CommandScheduler.getInstance());
 
         Elastic.selectTab(1);
+    }
+
+    /**
+     * Refreshes {@link #isRedAlliance} from the Driver Station, keeping the last known value while it
+     * reports none. Runs every loop: at boot the alliance is usually not known yet, and after a
+     * mid-match code restart teleop starts without autonomousInit ever running.
+     */
+    static void updateAlliance() {
+        DriverStation.getAlliance().ifPresent(alliance -> isRedAlliance = alliance == DriverStation.Alliance.Red);
     }
 
     public static void clearObjectPoseField(String name) {
@@ -91,6 +99,7 @@ public class Robot extends LoggedRobot {
 
     @Override
     public void robotPeriodic() {
+        updateAlliance();
         CommandScheduler.getInstance().run();
         robotContainer.periodic();
     }
@@ -98,8 +107,7 @@ public class Robot extends LoggedRobot {
     @Override
     public void autonomousInit() {
         Elastic.selectTab(1);
-        isRedAlliance = DriverStation.getAlliance().isPresent() && DriverStation.getAlliance().get() == DriverStation.Alliance.Red;
-        //isRedAlliance = true;
+        updateAlliance();
 
         autonomousCommand = robotContainer.getAuto();
         if (autonomousCommand != null){

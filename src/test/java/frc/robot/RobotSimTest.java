@@ -11,6 +11,7 @@ import edu.wpi.first.hal.HAL;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.simulation.DriverStationSim;
+import edu.wpi.first.wpilibj.simulation.PS5ControllerSim;
 import edu.wpi.first.wpilibj.simulation.SimHooks;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
@@ -35,6 +36,7 @@ class RobotSimTest {
     private static final double LOOP_SECONDS = 0.02;
 
     private static RobotContainer robot;
+    private static PS5ControllerSim driver;
 
     @BeforeAll
     static void bootRobot() {
@@ -47,6 +49,7 @@ class RobotSimTest {
         DriverStationSim.notifyNewData();
 
         robot = new RobotContainer();
+        driver = new PS5ControllerSim(0);
     }
 
     @AfterAll
@@ -64,6 +67,11 @@ class RobotSimTest {
     @BeforeEach
     void resetRobot() {
         CommandScheduler.getInstance().cancelAll();
+        driver.setLeftX(0);
+        driver.setLeftY(0);
+        driver.setRightX(0);
+        driver.notifyNewData();
+        setAlliance(AllianceStationID.Blue1);
         driveFor(new ChassisSpeeds(), 25);
         robot.driveBase.reset(new Pose2d());
         step(1);
@@ -89,6 +97,7 @@ class RobotSimTest {
         for (int i = 0; i < loops; i++) {
             SimHooks.stepTiming(LOOP_SECONDS);
             DriverStationSim.notifyNewData();
+            Robot.updateAlliance();
             CommandScheduler.getInstance().run();
             robot.periodic();
         }
@@ -97,6 +106,44 @@ class RobotSimTest {
     private static void setEnabled(boolean enabled) {
         DriverStationSim.setEnabled(enabled);
         DriverStationSim.notifyNewData();
+    }
+
+    private static void setAlliance(AllianceStationID station) {
+        DriverStationSim.setAllianceStationId(station);
+        DriverStationSim.notifyNewData();
+    }
+
+    /** Pushes the left stick forward in teleop for one second; returns where the robot ended up. */
+    private static Pose2d driveTeleopStickForward() {
+        driver.setLeftY(-0.3); // PS5 sticks read negative when pushed forward
+        driver.notifyNewData();
+        setEnabled(true); // not autonomous, so teleop: DriveCommand becomes the default command
+        step(50);
+        driver.setLeftY(0);
+        driver.notifyNewData();
+        step(10);
+        setEnabled(false);
+        return robot.driveBase.getPose();
+    }
+
+    @Test
+    void teleopForwardOnBlueDrivesAwayFromBlueWall() {
+        Pose2d pose = driveTeleopStickForward();
+        assertTrue(pose.getX() > 0.5, "blue forward should be +X, pose was " + pose);
+        assertEquals(0.0, pose.getY(), 0.15, "robot drifted sideways: " + pose);
+    }
+
+    /**
+     * The alliance has to be picked up while running, not only at boot or in autonomousInit:
+     * after a mid-match code restart, teleop starts without autonomousInit.
+     */
+    @Test
+    void teleopForwardOnRedDrivesAwayFromRedWall() {
+        setAlliance(AllianceStationID.Red1);
+        Pose2d pose = driveTeleopStickForward();
+        assertTrue(Robot.isRedAlliance, "alliance was not refreshed while running");
+        assertTrue(pose.getX() < -0.5, "red forward should be -X, pose was " + pose);
+        assertEquals(0.0, pose.getY(), 0.15, "robot drifted sideways: " + pose);
     }
 
     @Test
