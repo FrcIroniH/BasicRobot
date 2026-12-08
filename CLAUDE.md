@@ -111,6 +111,12 @@ transforms need a person to try them on the robot; say so when proposing one.
   `RobotContainer`, `Constants.FieldConstants`, `TrenchLocations`, trench paths. Ask before deleting
   it; see the roadmap.
 - `DriveCommand` keeps max speeds in `static` fields changed by `slowSpeed()`/`fullSpeed()`.
+- **Gain units.** For on-motor control (`ControllerLocation.MOTOR`), `MarinersTalonFX` and
+  `MarinersSparkBase.setPIDFMotor` divide kP/kI/kD by the measurement gear ratio *and by 12* before
+  sending them. Gains in the code (e.g. drive kP = 50) are therefore not Phoenix/REV units, and the
+  tuned values depend on this scaling. Don't change either side alone.
+- `MarinersSimMotor` only accepts voltage/duty-cycle output; position/velocity control must run on
+  the RIO (`ControllerLocation.RIO`) in simulation.
 
 ## Git
 

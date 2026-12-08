@@ -66,18 +66,24 @@ log-replay mode, and there were no tests. The plan is:
 9. **`RobotContainer` static globals → instance fields** passed into what needs them. Then tests can
    build fresh robots per test, and hidden coupling (`Robot` ↔ `RobotContainer` ↔ `DriveBase`) goes away.
 10. **Dead code.** Unused: `DriveBaseConstants.DrivePID`, `DriveBase.findPath`/override helpers,
-    `DriveBaseSYSID` (never constructed). Either wire SysId up behind a test-mode controller or
-    remove it.
-11. **Build metadata.** `Logger.recordMetadata("ProjectName", "MyProject")` → real name, plus git
+    `DriveBaseSYSID` (never constructed), `frc.util.ContinuousConditionalCommand` (its only user,
+    `Feeder`, is gone). Either wire SysId up behind a test-mode controller or remove it.
+11. **`MarinersSparkBase.setPIDFMotor` scales iZone like a gain** (`/ gearRatio / 12`). iZone is an
+    error threshold, so it should be converted to motor units (`* gearRatio`), not divided by 12.
+    Only affects SPARKs closing the loop on the motor; nothing does today. Fix with a test before
+    any mechanism relies on it.
+12. **`MarinersSimMotor.updateInputs`** divides by output voltage, so the logged sim current is
+    NaN/∞ whenever the motor is idle.
+13. **Build metadata.** `Logger.recordMetadata("ProjectName", "MyProject")` → real name, plus git
     SHA/branch/dirty and build date (the `gversion` Gradle plugin is the usual way), so every log
     says exactly which code produced it.
 
 ### Behaviour to investigate on the robot
 
-12. **Yaw when strafing from rest.** In sim the robot yaws ~5° over 2 s when it starts strafing,
+14. **Yaw when strafing from rest.** In sim the robot yaws ~5° over 2 s when it starts strafing,
     because modules steer 0° → 90° at different rates (per-module steer gains differ). Check whether
     the real robot does the same; if so, consider heading-hold in `DriveCommand`.
-13. **`HubTracker.getAutoWinner`** returns Red when there's no game message, though its Javadoc says
+15. **`HubTracker.getAutoWinner`** returns Red when there's no game message, though its Javadoc says
     empty. Only matters if the 2026 code stays (item 1).
 
 ### More tests worth having
