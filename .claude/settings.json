@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(./gradlew deploy:*)",
+      "Bash(gradlew deploy:*)",
+      "Bash(./gradlew.bat deploy:*)",
+      "Bash(gradlew.bat deploy:*)",
+      "PowerShell(./gradlew deploy:*)",
+      "PowerShell(.\\gradlew deploy:*)",
+      "PowerShell(.\\gradlew.bat deploy:*)"
+    ]
+  }
+}
