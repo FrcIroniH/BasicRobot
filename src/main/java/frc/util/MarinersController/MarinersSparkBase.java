@@ -21,7 +21,6 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import frc.util.PIDFGains;
 
-import java.util.function.Function;
 
 /**
  * a class for spark motor controllers (for both spark max and spark flex)

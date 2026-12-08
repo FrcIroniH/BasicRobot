@@ -201,39 +201,12 @@ public class DriveBase extends SubsystemBase {
     }
 
     /**
-     * gets the acceleration of the robot in the X direction
+     * returns the rotation reported by the gyro
      *
-     * @return the acceleration of the robot in the X direction m/s^2
-     */
-    public double getXAcceleration() {
-        return gyro.getAccelerationX();
-    }
-
-    /**
-     * gets the acceleration of the robot in the Y direction
-     *
-     * @return the acceleration of the robot in the Y direction m/s^2
-     */
-    public double getYAcceleration() {
-        return gyro.getAccelerationY();
-    }
-
-    /**
-     * returns the reported Rotation by the Navx
-     *
-     * @return Rotation2d reported by the Navx
+     * @return Rotation2d reported by the gyro
      */
     public Rotation2d getRotation2d() {
         return gyro.getRotation2d();
-    }
-
-    /**
-     * returns the current angle of the robot
-     *
-     * @return the angle of the robot (left is positive) IN DEGREES
-     */
-    public double getAngle() {
-        return -gyro.getYaw();
     }
 
     public double getVelocity(){
@@ -256,41 +229,12 @@ public class DriveBase extends SubsystemBase {
     }
 
     /**
-     * gets the current absolute (field relative) speeds of the robot
-     *
-     * @return the current chassis speeds
-     */
-    public ChassisSpeeds getAbsoluteChassisSpeeds() {
-        ChassisSpeeds speeds = getChassisSpeeds();
-
-        return ChassisSpeeds.fromRobotRelativeSpeeds(speeds, getRotation2d());
-    }
-
-    /**
      * gets the current pose of the robot
      *
      * @return the current pose of the robot
      */
     public Pose2d getPose() {
         return currentPose;
-    }
-
-    public double getDistanceFromPoint2D(Pose2d point) {
-        return currentPose.getTranslation().getDistance(point.getTranslation());
-    }
-
-    /**
-     * Gets the angle from the robot to a Pose on the field
-     *
-     * @param pose The pose on the field
-     * @return The angle between the robot and the pose (in radians)
-     */
-    public double getAngleToPose(Pose2d pose){
-        Rotation2d angleToTarget = new Rotation2d(
-            pose.getX() - getPose().getX(),
-            pose.getY() - getPose().getY()
-        );
-        return angleToTarget.getRadians();
     }
 
     /**

@@ -4,7 +4,6 @@ import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.signals.*;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.wpilibj.DutyCycleEncoder;
 import org.littletonrobotics.junction.AutoLog;
 
 public abstract class SwerveModuleIO{
@@ -72,17 +71,6 @@ public abstract class SwerveModuleIO{
 
     abstract void startSteerCalibration();
     abstract void endSteerCalibration();
-
-    /**
-     * configures the absolute encoder (duty cycle encoder)
-     *
-     * @param absEncoderID the port of the abs encoder on the rio
-     * @param zeroOffset   the zero offsets of the abs encoder
-     * @return the configured abs encoder
-     */
-    protected DutyCycleEncoder configDutyCycleEncoder(int absEncoderID, double zeroOffset) {
-        return new DutyCycleEncoder(absEncoderID, 1, zeroOffset);
-    }
 
     /**
      * configures the absolute encoder (CANCoder)
