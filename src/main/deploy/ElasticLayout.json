@@ -60,49 +60,6 @@
             }
           },
           {
-            "title": "Current Shift",
-            "x": 384.0,
-            "y": 512.0,
-            "width": 384.0,
-            "height": 256.0,
-            "type": "Large Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Current Shift",
-              "period": 0.06,
-              "data_type": "string"
-            }
-          },
-          {
-            "title": "In Alliance Zone",
-            "x": 256.0,
-            "y": 640.0,
-            "width": 128.0,
-            "height": 128.0,
-            "type": "Boolean Box",
-            "properties": {
-              "topic": "/SmartDashboard/In Alliance Zone",
-              "period": 0.06,
-              "data_type": "boolean",
-              "true_color": 4283215696,
-              "false_color": 4294198070,
-              "true_icon": "None",
-              "false_icon": "None"
-            }
-          },
-          {
-            "title": "Time left in Shift",
-            "x": 768.0,
-            "y": 512.0,
-            "width": 384.0,
-            "height": 256.0,
-            "type": "Large Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Time left in Shift",
-              "period": 0.06,
-              "data_type": "string"
-            }
-          },
-          {
             "title": "Robot Velocity",
             "x": 0.0,
             "y": 256.0,
@@ -136,23 +93,6 @@
             }
           },
           {
-            "title": "Is Hub Active",
-            "x": 1152.0,
-            "y": 512.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Boolean Box",
-            "properties": {
-              "topic": "/SmartDashboard/Is Hub Active",
-              "period": 0.06,
-              "data_type": "boolean",
-              "true_color": 4283215696,
-              "false_color": 4294198070,
-              "true_icon": "None",
-              "false_icon": "None"
-            }
-          },
-          {
             "title": "Front Cam",
             "x": 1408.0,
             "y": 640.0,
@@ -178,36 +118,6 @@
             "type": "Boolean Box",
             "properties": {
               "topic": "/SmartDashboard/Right Camera is connected",
-              "period": 0.06,
-              "data_type": "boolean",
-              "true_color": 4283215696,
-              "false_color": 4294198070,
-              "true_icon": "None",
-              "false_icon": "None"
-            }
-          },
-          {
-            "title": "Distance to Hub",
-            "x": 256.0,
-            "y": 512.0,
-            "width": 128.0,
-            "height": 128.0,
-            "type": "Large Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Distance to Hub",
-              "period": 0.06,
-              "data_type": "string"
-            }
-          },
-          {
-            "title": "Auto Ejecting",
-            "x": 1152.0,
-            "y": 640.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Boolean Box",
-            "properties": {
-              "topic": "/SmartDashboard/Auto Ejecting",
               "period": 0.06,
               "data_type": "boolean",
               "true_color": 4283215696,
@@ -274,23 +184,6 @@
               "divisions": 5,
               "inverted": false,
               "orientation": "horizontal"
-            }
-          },
-          {
-            "title": "In Alliance Zone",
-            "x": 512.0,
-            "y": 512.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Boolean Box",
-            "properties": {
-              "topic": "/SmartDashboard/In Alliance Zone",
-              "period": 0.06,
-              "data_type": "boolean",
-              "true_color": 4283215696,
-              "false_color": 4294198070,
-              "true_icon": "None",
-              "false_icon": "None"
             }
           },
           {

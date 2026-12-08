@@ -4,8 +4,6 @@
 
 package frc.robot;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.Measure;
 import edu.wpi.first.units.Unit;
 
@@ -27,19 +25,5 @@ public final class Constants {
 
     public static <U extends Unit> boolean epsilonEquals(Measure<U> unit1, Measure<U> unit2, Measure<U> tolerance){
         return Math.abs(unit1.baseUnitMagnitude() - unit2.baseUnitMagnitude()) <= tolerance.baseUnitMagnitude();
-    }
-
-    public static class FieldConstants{
-        public static final Pose2d HUB_POSITION = new Pose2d(4.611,4.046,new Rotation2d());
-
-        public static final double RED_ALLIANCE_ZONE_X = 12;
-        public static final double BLUE_ALLIANCE_ZONE_X = 4;
-    }
-
-    public static final class TrenchLocations{
-        Pose2d upRightTrench = new Pose2d(5.825,7.341, new Rotation2d());
-        Pose2d upLeftTrench = new Pose2d(3.573,7.341, new Rotation2d());
-        Pose2d downRightTrench = new Pose2d(5.760,0.652, new Rotation2d());
-        Pose2d downLeftTrench = new Pose2d(3.560,0.652, new Rotation2d());
     }
 }

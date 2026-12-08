@@ -16,7 +16,8 @@ public class VisionConstants {
     public static final PhotonPoseEstimator.PoseStrategy FALLBACK_STRATEGY =
             PhotonPoseEstimator.PoseStrategy.LOWEST_AMBIGUITY;
 
-    public static final AprilTagFieldLayout FIELD_LAYOUT = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded);
+    // The current season's field: WPILib points kDefaultField at the new game's layout every year.
+    public static final AprilTagFieldLayout FIELD_LAYOUT = AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
 
     public static final double maxHeightDeviation = 0.1;
     public static final double maxMultiAmbiguity = 0.2;
@@ -33,7 +34,7 @@ public class VisionConstants {
                 new Rotation3d(Units.degreesToRadians(0), Units.degreesToRadians(-8), Units.degreesToRadians(-10))),
                 0.2, 999),
 
-       POINTING_OUT_CAMERA("Right Camera", //this camera will be placed on the side of the shooter, pointing backwards
+       POINTING_OUT_CAMERA("Right Camera", //mounted on the right side, pointing backwards
            new Transform3d(
                0.23554, -0.26835, 0.47246,
                new Rotation3d(Units.degreesToRadians(0), Units.degreesToRadians(-10), Units.degreesToRadians(0))),

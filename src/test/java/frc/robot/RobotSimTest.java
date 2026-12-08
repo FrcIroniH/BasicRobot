@@ -87,7 +87,6 @@ class RobotSimTest {
             CommandScheduler.getInstance().run();
             RobotContainer.pollAlerts();
             RobotContainer.updateElastic();
-            RobotContainer.updateLogging();
         }
     }
 

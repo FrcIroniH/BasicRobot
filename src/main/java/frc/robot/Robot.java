@@ -95,7 +95,6 @@ public class Robot extends LoggedRobot {
 
         RobotContainer.pollAlerts();
         RobotContainer.updateElastic();
-        RobotContainer.updateLogging();
     }
 
     @Override

@@ -10,12 +10,6 @@
           "width": 300,
           "expanded": [
             "/AdvantageKit/RealOutputs",
-            "/AdvantageKit/RealOutputs/Shooter",
-            "/AdvantageKit/RealOutputs/Shooter/SYSID",
-            "/AdvantageKit/Motors/Kicker Motor 1",
-            "/AdvantageKit/Motors/Kicker Motor 2",
-            "/AdvantageKit/Climb",
-            "/SmartDashboard/Shooter Motor 1FeedForward",
             "/AdvantageKit/RealOutputs/SysIDStates",
             "/AdvantageKit/RealOutputs/DriveBase/targetStates/0",
             "/AdvantageKit/RealOutputs/DriveBase/targetStates/1",
@@ -28,8 +22,6 @@
             "/AdvantageKit/RealOutputs/DriveBase/targetStates/0/angle",
             "/AdvantageKit/SwerveModule/Front_Right",
             "/RealOutputs/Vision",
-            "/RealOutputs/Vision/EndEffectorCamera",
-            "/RealOutputs/Vision/FunnelCamera",
             "/AdvantageKit/RealOutputs/Vision/pointing_in_camera",
             "/AdvantageKit/RealOutputs/DriveBase/estimatedPose",
             "/AdvantageKit/RealOutputs/DriveBase/estimatedPose/rotation",
@@ -51,30 +43,11 @@
             "/AdvantageKit/Motors/Drivebase/Back_Right Steer Motor",
             "/AdvantageKit/Motors/Drivebase/Front_Left Steer Motor",
             "/AdvantageKit/SystemStats/CANBus",
-            "/AdvantageKit/Motors/Shooter",
-            "/AdvantageKit/Motors/Shooter/Lead Motor",
-            "/AdvantageKit/Motors/Intake/Rollers Motor",
-            "/AdvantageKit/RealOutputs/Funnel",
-            "/AdvantageKit/RealOutputs/Intake",
-            "/AdvantageKit/RealOutputs/Kicker",
-            "/AdvantageKit/Motors/Kicker/Front Motor",
-            "/AdvantageKit/Motors/Funnel/CenteringMotor",
             "/AdvantageKit/Motors",
-            "/AdvantageKit/Motors/Funnel/FunnelingMotor",
-            "/AdvantageKit/Motors/Kicker/Back Motor",
             "/CameraPublisher/Right Camera",
             "/AdvantageKit/Front Camera",
             "/AdvantageKit/Right Camera",
-            "/Motors/Shooter/Lead Motor",
-            "/Motors/Funnel",
-            "/Motors/Funnel/CenteringMotor",
-            "/Motors/Intake",
-            "/Motors/Kicker",
-            "/Motors/Funnel/FunnelingMotor",
-            "/Motors/Shooter",
-            "/Motors/Intake/Pivot Motor",
             "/RealOutputs/Vision/Front Camera",
-            "/RealOutputs/Kicker",
             "/RealOutputs/DriveBase",
             "/SystemStats",
             "/NetworkInputs/SmartDashboard",
@@ -82,7 +55,6 @@
             "/SwerveModule/Back_Right",
             "/AdvantageKit/RealOutputs/DriveBase",
             "/AdvantageKit/DriveBase",
-            "/AdvantageKit/Motors/Intake/Pivot Motor",
             "/AdvantageKit/Camera",
             "/AdvantageKit/Camera/Right Camera",
             "/SmartDashboard",
@@ -90,12 +62,11 @@
             "/PathPlanner",
             "/FMSInfo",
             "/CameraPublisher/photonvision_Port_1181_Input_MJPEG_Server",
-            "/CameraPublisher",
-            "/AdvantageKit/RealOutputs/Trench"
+            "/CameraPublisher"
           ]
         },
         "tabs": {
-          "selected": 5,
+          "selected": 4,
           "tabs": [
             {
               "type": 0,
@@ -215,15 +186,6 @@
                       "color": "#00ff00",
                       "size": "normal"
                     }
-                  },
-                  {
-                    "type": "heatmap",
-                    "logKey": "NT:/AdvantageKit/RealOutputs/Trench Path",
-                    "logType": "Pose2d[]",
-                    "visible": true,
-                    "options": {
-                      "timeRange": "enabled"
-                    }
                   }
                 ],
                 "field": "FRC:2026 Field",
@@ -231,352 +193,6 @@
                 "size": "large"
               },
               "controllerUUID": "f6isgg69r08ttad3q031ctps7j1v6fys",
-              "renderer": null,
-              "controlsHeight": 200
-            },
-            {
-              "type": 2,
-              "title": "2D Field",
-              "controller": {
-                "sources": [
-                  {
-                    "type": "robot",
-                    "logKey": "NT:/AdvantageKit/RealOutputs/Trench/Flipped Pose",
-                    "logType": "Pose2d",
-                    "visible": true,
-                    "options": {
-                      "bumpers": ""
-                    }
-                  },
-                  {
-                    "type": "ghost",
-                    "logKey": "NT:/AdvantageKit/RealOutputs/Trench/Flipped Trench Path",
-                    "logType": "Pose2d[]",
-                    "visible": true,
-                    "options": {
-                      "color": "#ff00ff"
-                    }
-                  },
-                  {
-                    "type": "ghost",
-                    "logKey": "NT:/AdvantageKit/RealOutputs/Trench/Trench Path",
-                    "logType": "Pose2d[]",
-                    "visible": true,
-                    "options": {
-                      "color": "#00ff00"
-                    }
-                  },
-                  {
-                    "type": "robot",
-                    "logKey": "NT:/AdvantageKit/RealOutputs/DriveBase/estimatedPose",
-                    "logType": "Pose2d",
-                    "visible": true,
-                    "options": {
-                      "bumpers": "#0000ff"
-                    }
-                  }
-                ],
-                "field": "FRC:2026 Field",
-                "orientation": 0,
-                "size": "large"
-              },
-              "controllerUUID": "lrx3kfd3u4wl72zfnw9davrqwenzawyd",
-              "renderer": null,
-              "controlsHeight": 200
-            },
-            {
-              "type": 1,
-              "title": "Feeder Setpoints",
-              "controller": {
-                "leftSources": [
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Funnel/CenteringMotor/Setpoint",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#2b66a2",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Funnel/FunnelingMotor/Setpoint",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#e5b31b",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Intake/Rollers Motor/Setpoint",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#af2437",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Kicker/Front Motor/Setpoint",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#80588e",
-                      "size": "normal"
-                    }
-                  }
-                ],
-                "rightSources": [],
-                "discreteSources": [],
-                "leftLockedRange": null,
-                "rightLockedRange": null,
-                "leftUnitConversion": {
-                  "autoTarget": null,
-                  "preset": null
-                },
-                "rightUnitConversion": {
-                  "autoTarget": null,
-                  "preset": null
-                },
-                "leftFilter": 0,
-                "rightFilter": 0
-              },
-              "controllerUUID": "qy5uf6mkl627nz8h52qovk36ust1doyy",
-              "renderer": null,
-              "controlsHeight": 200
-            },
-            {
-              "type": 1,
-              "title": "Feeder Stall + Current",
-              "controller": {
-                "leftSources": [
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Intake/Rollers Motor/CurrentOutput",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#2b66a2",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Funnel/FunnelingMotor/CurrentOutput",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#e5b31b",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Funnel/CenteringMotor/CurrentOutput",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#af2437",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Kicker/Front Motor/CurrentOutput",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#80588e",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "/Motors/Kicker/Back Motor/CurrentOutput",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#e48b32",
-                      "size": "normal"
-                    }
-                  }
-                ],
-                "rightSources": [],
-                "discreteSources": [
-                  {
-                    "type": "stripes",
-                    "logKey": "/RealOutputs/Intake/Rollers in Stall",
-                    "logType": "Boolean",
-                    "visible": true,
-                    "options": {
-                      "color": "#2b66a2"
-                    }
-                  },
-                  {
-                    "type": "stripes",
-                    "logKey": "/RealOutputs/Funnel/Funnel in Stall",
-                    "logType": "Boolean",
-                    "visible": true,
-                    "options": {
-                      "color": "#e5b31b"
-                    }
-                  },
-                  {
-                    "type": "stripes",
-                    "logKey": "/RealOutputs/Funnel/Centering in Stall",
-                    "logType": "Boolean",
-                    "visible": true,
-                    "options": {
-                      "color": "#af2437"
-                    }
-                  },
-                  {
-                    "type": "stripes",
-                    "logKey": "/RealOutputs/Kicker/Follow in Stall",
-                    "logType": "Boolean",
-                    "visible": true,
-                    "options": {
-                      "color": "#80588e"
-                    }
-                  },
-                  {
-                    "type": "stripes",
-                    "logKey": "/RealOutputs/Kicker/Lead in Stall",
-                    "logType": "Boolean",
-                    "visible": true,
-                    "options": {
-                      "color": "#e48b32"
-                    }
-                  }
-                ],
-                "leftLockedRange": null,
-                "rightLockedRange": null,
-                "leftUnitConversion": {
-                  "autoTarget": null,
-                  "preset": null
-                },
-                "rightUnitConversion": {
-                  "autoTarget": null,
-                  "preset": null
-                },
-                "leftFilter": 0,
-                "rightFilter": 0
-              },
-              "controllerUUID": "r7ku31v1c3pot02rqj1i2royrm8fwztd",
-              "renderer": null,
-              "controlsHeight": 200
-            },
-            {
-              "type": 1,
-              "title": "Shooter",
-              "controller": {
-                "leftSources": [
-                  {
-                    "type": "stepped",
-                    "logKey": "NT:/AdvantageKit/Motors/Shooter/Lead Motor/Velocity",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#2b66a2",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "NT:/AdvantageKit/Motors/Shooter/Lead Motor/Setpoint",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#e5b31b",
-                      "size": "normal"
-                    }
-                  }
-                ],
-                "rightSources": [],
-                "discreteSources": [],
-                "leftLockedRange": null,
-                "rightLockedRange": null,
-                "leftUnitConversion": {
-                  "autoTarget": null,
-                  "preset": {
-                    "type": "angular velocity",
-                    "factor": 1,
-                    "from": "rotations/second",
-                    "to": "rotations/minute"
-                  }
-                },
-                "rightUnitConversion": {
-                  "autoTarget": null,
-                  "preset": null
-                },
-                "leftFilter": 0,
-                "rightFilter": 0
-              },
-              "controllerUUID": "xedpr9l7iwa9wrym610uouzu9je6gulv",
-              "renderer": null,
-              "controlsHeight": 200
-            },
-            {
-              "type": 1,
-              "title": "Pivot",
-              "controller": {
-                "leftSources": [
-                  {
-                    "type": "stepped",
-                    "logKey": "NT:/AdvantageKit/Motors/Intake/Pivot Motor/Setpoint",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#80588e",
-                      "size": "normal"
-                    }
-                  },
-                  {
-                    "type": "stepped",
-                    "logKey": "NT:/AdvantageKit/Motors/Intake/Pivot Motor/Position",
-                    "logType": "Number",
-                    "visible": true,
-                    "options": {
-                      "color": "#e48b32",
-                      "size": "normal"
-                    }
-                  }
-                ],
-                "rightSources": [],
-                "discreteSources": [
-                  {
-                    "type": "stripes",
-                    "logKey": "NT:/AdvantageKit/RealOutputs/Intake/Pivot in Stall",
-                    "logType": "Boolean",
-                    "visible": true,
-                    "options": {
-                      "color": "#2b66a2"
-                    }
-                  }
-                ],
-                "leftLockedRange": null,
-                "rightLockedRange": null,
-                "leftUnitConversion": {
-                  "autoTarget": null,
-                  "preset": {
-                    "type": "angle",
-                    "factor": 1,
-                    "from": "rotations",
-                    "to": "degrees"
-                  }
-                },
-                "rightUnitConversion": {
-                  "autoTarget": null,
-                  "preset": null
-                },
-                "leftFilter": 0,
-                "rightFilter": 0
-              },
-              "controllerUUID": "a34zz3qj9m8vbfw2j6a1nrj9fn3ed12j",
               "renderer": null,
               "controlsHeight": 200
             },

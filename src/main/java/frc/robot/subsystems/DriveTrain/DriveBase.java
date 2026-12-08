@@ -410,7 +410,7 @@ public class DriveBase extends SubsystemBase {
 
     /**
      * sets the speed target of the robot during pathplanner driving (overrides the pathplanner)
-     * for example used to go towards a note while in-taking
+     * for example to drive toward a game piece while intaking
      * @param xSpeed the x speed of the robot in m/s (field relative) (away from the alliance station is positive)
      * @param ySpeed the y speed of the robot in m/s (field relative) (left from the alliance station is positive)
      * @param thetaSpeed the theta speed of the robot in rad/s (left is positive)
@@ -422,7 +422,7 @@ public class DriveBase extends SubsystemBase {
 
     /**
      * sets the speed target of the robot during pathplanner driving (overrides the pathplanner) in field relative speeds
-     * for example used to go towards a note while in-taking
+     * for example to drive toward a game piece while intaking
      * @param xSpeed the x speed of the robot in m/s (field relative) (away from the alliance station is positive)
      * @param ySpeed the y speed of the robot in m/s (field relative) (left from the alliance station is positive)
      */
@@ -432,7 +432,7 @@ public class DriveBase extends SubsystemBase {
 
     /**
      * sets the speed target of the robot during pathplanner driving (overrides the pathplanner) in field relative speeds
-     * for example used to go towards a note while in-taking
+     * for example to drive toward a game piece while intaking
      * @param xSpeed the x speed of the robot in m/s (field relative) (away from the alliance station is positive)
      */
     public void overridePPXSpeeds(DoubleSupplier xSpeed){
@@ -441,7 +441,7 @@ public class DriveBase extends SubsystemBase {
 
     /**
      * sets the speed target of the robot during pathplanner driving (overrides the pathplanner) in field relative speeds
-     * for example used to go towards a note while in-taking
+     * for example to drive toward a game piece while intaking
      * @param ySpeed the y speed of the robot in m/s (field relative) (left from the alliance station is positive)
      */
     public void overridePPYSpeeds(DoubleSupplier ySpeed) {
@@ -450,7 +450,7 @@ public class DriveBase extends SubsystemBase {
 
     /**
      * sets the speed target of the robot during pathplanner driving (overrides the pathplanner)
-     * for example used to go towards a note while in-taking
+     * for example to drive toward a game piece while intaking
      * @param thetaSpeed the theta speed of the robot in rad/s (left is positive)
      */
     public void overridePPThetaSpeed(DoubleSupplier thetaSpeed){
