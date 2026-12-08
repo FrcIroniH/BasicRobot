@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
 
@@ -38,25 +39,28 @@ import frc.robot.subsystems.DriveTrain.DriveBase;
 import frc.robot.subsystems.Vision.Vision;
 
 
+/**
+ * Builds the subsystems, button bindings and auto choosers. Owned by {@link Robot}, which calls
+ * {@link #periodic()} every loop and {@link #getAuto()} when autonomous starts.
+ */
 public class RobotContainer {
-    public static Alert controllerDisconnected = new Alert("Drive Controller Disconnect", AlertType.kError);
-    public static Alert brownoutBattery = new Alert("BROWNOUT", AlertType.kError);
-
-    public static CommandPS5Controller driveController;
-
-    public static DriveBase driveBase;
-    public static Vision vision;
-
-    public static LoggedDashboardChooser<Command> autoChooser;
-    public static LoggedDashboardChooser<String> sideChooser;
-    public static HashMap<String, Command> mirroredAutoMap = new HashMap<>();
-
     /** Name of the default auto: the PathPlanner auto in deploy/pathplanner/autos that does nothing. */
     public static final String DEFAULT_AUTO = "Do Nothing";
 
-    public RobotContainer() {
-        driveController = new CommandPS5Controller(0);
+    private final Alert controllerDisconnected = new Alert("Drive Controller Disconnect", AlertType.kError);
+    private final Alert brownoutBattery = new Alert("BROWNOUT", AlertType.kError);
 
+    private final CommandPS5Controller driveController = new CommandPS5Controller(0);
+
+    // Package-private so tests in frc.robot can reach them.
+    final DriveBase driveBase;
+    final Vision vision;
+
+    final LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>("chooser");
+    final LoggedDashboardChooser<String> sideChooser = new LoggedDashboardChooser<>("sideChooser");
+    private final Map<String, Command> mirroredAutoMap = new HashMap<>();
+
+    public RobotContainer() {
         driveBase = new DriveBase();
         vision = new Vision(driveBase::addVisionMeasurement, driveBase::getPose, driveBase::reset);
 
@@ -66,7 +70,7 @@ public class RobotContainer {
     }
 
     //#region Commands
-    public static void configureDriveBindings(){
+    private void configureDriveBindings(){
         new Trigger(RobotState::isTeleop).and(RobotState::isEnabled).whileTrue(
             new StartEndCommand(() ->driveBase.setDefaultCommand(new DriveCommand(driveBase, driveController)),
             driveBase::removeDefaultCommand)
@@ -90,19 +94,19 @@ public class RobotContainer {
      * Register PathPlanner named commands here (NamedCommands.registerCommand).
      * Must run before configureChoosers(): autos are built there and look their named commands up on creation.
      */
-    public static void configureNamedCommands(){
+    private void configureNamedCommands(){
     }
     //#endregion
 
     //#region Choosers
-    public static void configureChoosers(){
+    private void configureChoosers(){
         List<String> namesOfAutos = AutoBuilder.getAllAutoNames();
         List<PathPlannerAuto> listOfAutos = new ArrayList<>();
 
-        autoChooser = new LoggedDashboardChooser<>("chooser");
         for (String autoName : namesOfAutos) {
-            PathPlannerAuto auto = new PathPlannerAuto(autoName);
-           listOfAutos.add(auto);
+            listOfAutos.add(new PathPlannerAuto(autoName));
+            //the mirrored version runs when the "left" side is chosen
+            mirroredAutoMap.put(autoName, new PathPlannerAuto(autoName, true));
         }
 
         listOfAutos.forEach(auto -> autoChooser.addOption(auto.getName(), auto));
@@ -117,22 +121,10 @@ public class RobotContainer {
         SmartDashboard.putData("chooser", autoChooser.getSendableChooser());
 
         new Trigger(RobotState::isEnabled).and(RobotState::isTeleop).onTrue(new InstantCommand(() -> Robot.clearObjectPoseField("AutoPath")).ignoringDisable(true));
-        new Trigger(RobotState::isDisabled).and(checkForPathChoiceUpdate).onTrue(new InstantCommand(() -> updateFieldFromAuto(autoChooser.get().getName())).ignoringDisable(true));
+        new Trigger(RobotState::isDisabled).and(autoChoiceChanged()).onTrue(new InstantCommand(() -> updateFieldFromAuto(autoChooser.get().getName())).ignoringDisable(true));
 
         //configure the chooser for the side relative to the driver station.
         //the default is right because the routes are planned for right.
-
-        List<PathPlannerAuto> mirroredListOfAutos = new ArrayList<>();
-        for (String autoName : namesOfAutos) {
-            PathPlannerAuto auto = new PathPlannerAuto(autoName, true);
-            mirroredListOfAutos.add(auto);
-         }
-        for (int i = 0; i < namesOfAutos.size(); i++){
-            mirroredAutoMap.put(namesOfAutos.get(i), mirroredListOfAutos.get(i));
-        }
-
-        sideChooser = new LoggedDashboardChooser<>("sideChooser");
-
         sideChooser.addDefaultOption("right", "right");
         sideChooser.addOption("left", "left");
 
@@ -153,26 +145,28 @@ public class RobotContainer {
         Robot.setTrajectoryField("AutoPath", poses);
     }
 
-    private static final BooleanSupplier checkForPathChoiceUpdate = new BooleanSupplier() {
-        private String lastAutoName = null;
+    /** True once each time the selected auto changes, so the field preview is redrawn. */
+    private BooleanSupplier autoChoiceChanged() {
+        return new BooleanSupplier() {
+            private String lastAutoName = null;
 
-        @Override
-        public boolean getAsBoolean() {
-            if (autoChooser.get() == null) return false;
+            @Override
+            public boolean getAsBoolean() {
+                if (autoChooser.get() == null) return false;
 
-            String currentAutoName = autoChooser.get().getName();
+                String currentAutoName = autoChooser.get().getName();
 
-            try {
-                return !Objects.equals(lastAutoName, currentAutoName);
-            } finally {
-                lastAutoName = currentAutoName;
+                try {
+                    return !Objects.equals(lastAutoName, currentAutoName);
+                } finally {
+                    lastAutoName = currentAutoName;
+                }
             }
-
-        }
-    };
+        };
+    }
 
     /** The selected auto, mirrored when the left side is chosen (options without a mirrored version run as-is). */
-    public static Command getAuto(){
+    public Command getAuto(){
         Command selected = autoChooser.get();
         if (selected == null || "right".equals(sideChooser.get())) return selected;
         return mirroredAutoMap.getOrDefault(selected.getName(), selected);
@@ -180,12 +174,18 @@ public class RobotContainer {
     //#endregion
 
     //#region Periodic Updates
-    public static void pollAlerts(){
+    /** Called by Robot.robotPeriodic after the command scheduler runs. */
+    public void periodic(){
+        pollAlerts();
+        updateElastic();
+    }
+
+    private void pollAlerts(){
         controllerDisconnected.set(!driveController.isConnected());
         brownoutBattery.set(RobotController.isBrownedOut());
     }
 
-    public static void updateElastic(){
+    private void updateElastic(){
         SmartDashboard.putNumber("Battery Voltage", RobotController.getBatteryVoltage());
         SmartDashboard.putNumber("Robot Velocity", driveBase.getVelocity());
         SmartDashboard.putNumber("Match Time", Timer.getMatchTime());

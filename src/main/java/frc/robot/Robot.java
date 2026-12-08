@@ -29,6 +29,7 @@ import frc.util.Elastic;
 
 
 public class Robot extends LoggedRobot {
+    private final RobotContainer robotContainer;
     private Command autonomousCommand;
     public static boolean isRedAlliance = false;
 
@@ -61,7 +62,7 @@ public class Robot extends LoggedRobot {
 
         Logger.start();
 
-        new RobotContainer();
+        robotContainer = new RobotContainer();
         PathPlannerLogging.setLogTargetPoseCallback(pose -> Logger.recordOutput("Pathplanner/Current Path Target", pose));
         PathPlannerLogging.setLogActivePathCallback(path -> Logger.recordOutput("Pathplanner/Current Path", path.toArray(new Pose2d[0])));
 
@@ -91,9 +92,7 @@ public class Robot extends LoggedRobot {
     @Override
     public void robotPeriodic() {
         CommandScheduler.getInstance().run();
-
-        RobotContainer.pollAlerts();
-        RobotContainer.updateElastic();
+        robotContainer.periodic();
     }
 
     @Override
@@ -102,7 +101,7 @@ public class Robot extends LoggedRobot {
         isRedAlliance = DriverStation.getAlliance().isPresent() && DriverStation.getAlliance().get() == DriverStation.Alliance.Red;
         //isRedAlliance = true;
 
-        autonomousCommand = RobotContainer.getAuto();
+        autonomousCommand = robotContainer.getAuto();
         if (autonomousCommand != null){
             CommandScheduler.getInstance().schedule(autonomousCommand);
         }

@@ -28,10 +28,13 @@ import org.junit.jupiter.api.Test;
  * Time is paused and stepped by hand, so the MarinersController notifiers and the
  * command scheduler run deterministically: one {@link #step} is one 20 ms robot loop.
  *
- * RobotContainer keeps its state in static fields, so it is built once for the whole class.
+ * One robot is built for the whole class: PathPlanner's AutoBuilder, the motor notifiers, the
+ * command scheduler and the HAL are process-wide, so a second RobotContainer would share them.
  */
 class RobotSimTest {
     private static final double LOOP_SECONDS = 0.02;
+
+    private static RobotContainer robot;
 
     @BeforeAll
     static void bootRobot() {
@@ -43,7 +46,7 @@ class RobotSimTest {
         DriverStationSim.setEnabled(false);
         DriverStationSim.notifyNewData();
 
-        new RobotContainer();
+        robot = new RobotContainer();
     }
 
     @AfterAll
@@ -62,13 +65,13 @@ class RobotSimTest {
     void resetRobot() {
         CommandScheduler.getInstance().cancelAll();
         driveFor(new ChassisSpeeds(), 25);
-        RobotContainer.driveBase.reset(new Pose2d());
+        robot.driveBase.reset(new Pose2d());
         step(1);
     }
 
     /** Drives with robot-relative speeds for some loops, then commands zero speed. */
     private static void driveFor(ChassisSpeeds speeds, int loops) {
-        DriveBase driveBase = RobotContainer.driveBase;
+        DriveBase driveBase = robot.driveBase;
         Command command = Commands.runEnd(
                 () -> driveBase.drive(speeds),
                 () -> driveBase.drive(new ChassisSpeeds()),
@@ -87,8 +90,7 @@ class RobotSimTest {
             SimHooks.stepTiming(LOOP_SECONDS);
             DriverStationSim.notifyNewData();
             CommandScheduler.getInstance().run();
-            RobotContainer.pollAlerts();
-            RobotContainer.updateElastic();
+            robot.periodic();
         }
     }
 
@@ -99,23 +101,23 @@ class RobotSimTest {
 
     @Test
     void robotBootsAndRunsWhileDisabled() {
-        assertNotNull(RobotContainer.driveBase);
-        assertNotNull(RobotContainer.vision);
+        assertNotNull(robot.driveBase);
+        assertNotNull(robot.vision);
         step(50);
     }
 
     @Test
     void defaultAutoIsPathPlannerDoNothingAndStaysStill() {
         // The logger normally refreshes the choosers each loop; it isn't running in tests.
-        RobotContainer.autoChooser.periodic();
-        RobotContainer.sideChooser.periodic();
+        robot.autoChooser.periodic();
+        robot.sideChooser.periodic();
 
-        Command auto = RobotContainer.getAuto();
+        Command auto = robot.getAuto();
         assertNotNull(auto, "no auto selected");
         assertEquals(RobotContainer.DEFAULT_AUTO, auto.getName());
         assertTrue(auto instanceof PathPlannerAuto, "default auto should come from deploy/pathplanner, got " + auto);
 
-        Pose2d before = RobotContainer.driveBase.getPose();
+        Pose2d before = robot.driveBase.getPose();
         DriverStationSim.setAutonomous(true);
         setEnabled(true);
         CommandScheduler.getInstance().schedule(auto);
@@ -124,7 +126,7 @@ class RobotSimTest {
         DriverStationSim.setAutonomous(false);
         DriverStationSim.notifyNewData();
 
-        Pose2d after = RobotContainer.driveBase.getPose();
+        Pose2d after = robot.driveBase.getPose();
         assertEquals(0.0, after.getTranslation().getDistance(before.getTranslation()), 0.01, "robot moved: " + after);
         assertEquals(before.getRotation().getDegrees(), after.getRotation().getDegrees(), 1.0, "robot turned: " + after);
     }
@@ -133,7 +135,7 @@ class RobotSimTest {
     void drivingForwardMovesRobotForward() {
         driveFor(new ChassisSpeeds(1.0, 0, 0), 100); // 2 seconds at 1 m/s
 
-        Pose2d pose = RobotContainer.driveBase.getPose();
+        Pose2d pose = robot.driveBase.getPose();
         assertTrue(pose.getX() > 1.0, "expected robot to move ~2 m forward, pose was " + pose);
         assertEquals(0.0, pose.getY(), 0.15, "robot drifted sideways: " + pose);
         assertEquals(0.0, pose.getRotation().getDegrees(), 5.0, "robot turned: " + pose);
@@ -143,7 +145,7 @@ class RobotSimTest {
     void drivingLeftMovesRobotLeft() {
         driveFor(new ChassisSpeeds(0, 1.0, 0), 100);
 
-        Pose2d pose = RobotContainer.driveBase.getPose();
+        Pose2d pose = robot.driveBase.getPose();
         assertTrue(pose.getY() > 1.0, "expected robot to move ~2 m left (+Y), pose was " + pose);
         assertEquals(0.0, pose.getX(), 0.2, "robot drifted forward/back: " + pose);
         // Starting from rest the modules steer 0 -> 90 deg at slightly different rates (per-module sim
@@ -155,7 +157,7 @@ class RobotSimTest {
     void rotatingCounterClockwiseIncreasesHeading() {
         driveFor(new ChassisSpeeds(0, 0, 1.0), 50); // 1 second at 1 rad/s
 
-        Pose2d pose = RobotContainer.driveBase.getPose();
+        Pose2d pose = robot.driveBase.getPose();
         assertTrue(pose.getRotation().getRadians() > 0.5, "expected CCW (positive) rotation, pose was " + pose);
         assertEquals(0.0, pose.getTranslation().getNorm(), 0.15, "robot translated while spinning: " + pose);
     }
