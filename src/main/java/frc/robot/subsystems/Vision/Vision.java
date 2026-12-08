@@ -94,19 +94,19 @@ public class Vision extends SubsystemBase {
 
                 if (!checkPoseLocation(frame.robotPose())) {
                     rejectedPoses.add(frame.robotPose());
-                    if (!rejectionReason.contains("Invalid Location")) rejectionReason.concat("Invalid Location + ");
+                    if (!rejectionReason.contains("Invalid Location")) rejectionReason += "Invalid Location + ";
                     continue;
                 }
 
                 if (!checkPoseAmbiguity(frame.poseAmbiguity(), frame.estimationType())) {
                     rejectedPoses.add(frame.robotPose());
-                    if (!rejectionReason.contains("High Ambiguity")) rejectionReason.concat("High Ambiguity + ");
+                    if (!rejectionReason.contains("High Ambiguity")) rejectionReason += "High Ambiguity + ";
                     continue;
                 }
 
                 if (!checkDistance(frame.averageTargetDistance(), frame.estimationType())) {
                     rejectedPoses.add(frame.robotPose());
-                    if (!rejectionReason.contains("Distance from Tag")) rejectionReason.concat("Distance from Tag");
+                    if (!rejectionReason.contains("Distance from Tag")) rejectionReason += "Distance from Tag + ";
                     continue;
                 }
                 if ( frame.tagCount() > 2 && frame.timeStamp() - lastOdometryResetTime > 2.5 ) {

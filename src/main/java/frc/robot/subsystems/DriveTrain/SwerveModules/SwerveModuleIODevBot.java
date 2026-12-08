@@ -122,7 +122,7 @@ public class SwerveModuleIODevBot extends SwerveModuleIO {
 
     @Override
     void endDriveCalibration() {
-        driveMotor.startPIDTuning();
+        driveMotor.stopPIDTuning();
     }
 
     @Override
@@ -132,7 +132,7 @@ public class SwerveModuleIODevBot extends SwerveModuleIO {
 
     @Override
     void endSteerCalibration() {
-        steerMotor.startPIDTuning();
+        steerMotor.stopPIDTuning();
     }
 
 
